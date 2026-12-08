@@ -26,9 +26,17 @@ OUTPUT_PATH = "/output/entry.txt"
 
 
 def main() -> None:
+    # Self-check against the bounty gate before writing: the entry must
+    # be 1-120 characters, a single sentence, with no newline or
+    # surrounding whitespace, or the sealed scorer gives it Valid 0.
+    text = ENTRY.strip()
+    if not 1 <= len(text) <= 120:
+        raise SystemExit(f"entry must be 1-120 characters, got {len(text)}")
+    if text.count(".") != 1 or "\n" in text or text != ENTRY:
+        raise SystemExit("entry must be a single sentence with no extra whitespace")
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
-        f.write(ENTRY)
+        f.write(text)
 
 
 if __name__ == "__main__":
